@@ -6,11 +6,13 @@ import {
   Patch,
   Param,
   Delete,
+  Query,
 } from '@nestjs/common';
 
 import { PokemonService } from './pokemon.service';
 import { CreatePokemonDto } from './dto/create-pokemon.dto';
 import { UpdatePokemonDto } from './dto/update-pokemon.dto';
+import { PaginationDto } from '@common/dtos/pagination.dto';
 import { ParseMongoIdPipe } from '@common/pipes/parse-mongo-id/parse-mongo-id.pipe';
 
 @Controller('pokemon')
@@ -18,8 +20,12 @@ export class PokemonController {
   constructor(private readonly pokemonService: PokemonService) {}
 
   @Get()
-  findAll() {
-    return this.pokemonService.findAll();
+  async findAll(@Query() paginationDto: PaginationDto) {
+    const pokemons = await this.pokemonService.findAll(paginationDto);
+
+    return {
+      data: pokemons,
+    };
   }
 
   @Get(':term')
