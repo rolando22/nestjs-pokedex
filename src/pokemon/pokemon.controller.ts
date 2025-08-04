@@ -40,9 +40,17 @@ export class PokemonController {
     };
   }
 
-  @Patch(':id')
-  update(@Param('id') id: string, @Body() updatePokemonDto: UpdatePokemonDto) {
-    return this.pokemonService.update(+id, updatePokemonDto);
+  @Patch(':term')
+  async update(
+    @Param('term') term: string,
+    @Body() updatePokemonDto: UpdatePokemonDto,
+  ) {
+    const pokemon = await this.pokemonService.update(term, updatePokemonDto);
+
+    return {
+      message: 'Pokemon updated successfully',
+      data: pokemon,
+    };
   }
 
   @Delete(':id')

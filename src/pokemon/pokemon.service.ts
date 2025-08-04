@@ -10,6 +10,11 @@ import { Pokemon } from './entities/pokemon.entity';
 import { CreatePokemonDto } from './dto/create-pokemon.dto';
 import { UpdatePokemonDto } from './dto/update-pokemon.dto';
 
+interface MongoError extends Error {
+  code?: number;
+  keyValue?: any;
+}
+
 @Injectable()
 export class PokemonService {
   constructor(
@@ -51,24 +56,45 @@ export class PokemonService {
       const newPokemon = await this.pokemonModel.create(createPokemonDto);
       return newPokemon;
     } catch (error) {
-      if (error?.code === 11000) {
-        throw new BadRequestException(
-          `Pokemon exists in db ${JSON.stringify(error?.keyValue)}`,
-        );
-      }
-
-      console.log(error);
-      throw new InternalServerErrorException(
-        `Can't create Pokemon - Check server logs`,
-      );
+      throw this.handleExceptions(error as MongoError);
     }
   }
 
-  update(id: number, updatePokemonDto: UpdatePokemonDto) {
-    return `This action updates a #${id} pokemon`;
+  async update(
+    term: string,
+    updatePokemonDto: UpdatePokemonDto,
+  ): Promise<Pokemon> {
+    const pokemon = await this.findOne(term);
+
+    try {
+      const updatedPokemon = await this.pokemonModel.findByIdAndUpdate(
+        pokemon._id,
+        updatePokemonDto,
+        {
+          new: true,
+        },
+      );
+
+      return updatedPokemon!.toJSON();
+    } catch (error) {
+      throw this.handleExceptions(error as MongoError);
+    }
   }
 
   remove(id: number) {
     return `This action removes a #${id} pokemon`;
+  }
+
+  private handleExceptions(error: MongoError) {
+    if (error?.code === 11000) {
+      return new BadRequestException(
+        `Pokemon exists in db ${JSON.stringify(error?.keyValue)}`,
+      );
+    }
+
+    console.log(error);
+    return new InternalServerErrorException(
+      `Can't create Pokemon - Check server logs`,
+    );
   }
 }
