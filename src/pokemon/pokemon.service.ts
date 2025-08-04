@@ -60,6 +60,15 @@ export class PokemonService {
     }
   }
 
+  async createMany(createPokemonDtos: CreatePokemonDto[]): Promise<Pokemon[]> {
+    try {
+      const newPokemons = await this.pokemonModel.insertMany(createPokemonDtos);
+      return newPokemons;
+    } catch (error) {
+      throw this.handleExceptions(error as MongoError);
+    }
+  }
+
   async update(
     term: string,
     updatePokemonDto: UpdatePokemonDto,
@@ -89,6 +98,10 @@ export class PokemonService {
     }
 
     return deletedPokemon.toJSON();
+  }
+
+  async removeAll() {
+    await this.pokemonModel.deleteMany({});
   }
 
   private handleExceptions(error: MongoError) {

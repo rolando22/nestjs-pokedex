@@ -12,7 +12,8 @@
     "baseUrl": "./",
     "paths": {
       "@common/*": ["src/common/*"],
-      "@pokemon/*": ["src/pokemon/*"]
+      "@pokemon/*": ["src/pokemon/*"],
+      "@seed/*": ["src/seed/*"]
     },
     "incremental": true,
     "skipLibCheck": true,
