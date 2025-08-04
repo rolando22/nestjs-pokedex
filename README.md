@@ -18,7 +18,11 @@ npm i -g @nestjs/cli
 ```
 docker compose up -d
 ```
-6. Popular la base de datos.
+6. Ejecutar la app.
+```
+npm run start:dev
+```
+7. Popular la base de datos.
 ```
 http://localhost:3001/seed
 ```
