@@ -81,8 +81,14 @@ export class PokemonService {
     }
   }
 
-  remove(id: number) {
-    return `This action removes a #${id} pokemon`;
+  async remove(id: string) {
+    const deletedPokemon = await this.pokemonModel.findByIdAndDelete(id);
+
+    if (!deletedPokemon) {
+      throw new BadRequestException(`Pokemon with id "${id}" not found`);
+    }
+
+    return deletedPokemon.toJSON();
   }
 
   private handleExceptions(error: MongoError) {
