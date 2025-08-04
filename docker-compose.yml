@@ -1,0 +1,18 @@
+services:
+  mongo:
+    image: mongo:5
+    restart: always
+    env_file:
+      - .env
+    ports:
+      - "${MONGO_PORT}:27017"
+    volumes:
+      - ./mongo-data:/data/db
+
+  mongo-express:
+    image: mongo-express
+    restart: always
+    ports:
+      - "${ME_CONFIG_MONGODB_HOST}:8081"
+    env_file:
+      - .env
