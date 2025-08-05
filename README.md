@@ -27,6 +27,15 @@ npm run start:dev
 http://localhost:3001/seed
 ```
 
+# Generar build de producción con Docker
+
+1. Crear un archivo `.env.production.local` basado en `.env.production.local.template`.
+2. Crear la nueva imagen.
+```
+docker-compose -f docker-compose.prod.yml --env-file .env.production.local up --build
+```
+
 ## Stack usado
 * MongoDB
 * NestJS
+* Docker

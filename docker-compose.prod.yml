@@ -1,0 +1,23 @@
+services:
+  pokedexapp:
+    depends_on:
+      - mongo
+    build: 
+      context: .
+      dockerfile: Dockerfile
+    image: pokedex-docker
+    restart: always
+    ports:
+      - "${PORT}:${PORT}"
+    env_file:
+      - .env.production.local
+  
+  mongo:
+    image: mongo:5
+    restart: always
+    env_file:
+      - .env.production.local
+    ports:
+      - "${MONGO_PORT}:27017"
+    volumes:
+      - ./mongo-data:/data/db
